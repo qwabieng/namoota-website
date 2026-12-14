@@ -5,7 +5,7 @@ import Footer from './ui/Footer';
 import Navbar from './ui/Navbar';
 import { homepageSeoConfig, seoConfigByPathname } from '../config/seo';
 
-const SITE_URL = 'https://namootatech.com';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://namoota.qwabi.co.za';
 
 function normalizePath(path) {
   if (!path) return '/';

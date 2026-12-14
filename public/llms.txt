@@ -1,0 +1,11 @@
+# Namoota
+
+> South African software studio that designs and builds websites, mobile, desktop and web applications, and online stores.
+
+## Pages
+- [Home](https://namoota.qwabi.co.za/)
+- [Web design](https://namoota.qwabi.co.za/web-design)
+- [Build an app](https://namoota.qwabi.co.za/build-an-app)
+- [Sell online](https://namoota.qwabi.co.za/sell-online)
+- [Get a quote](https://namoota.qwabi.co.za/get-a-quote)
+- [Blog](https://namoota.qwabi.co.za/blog)
