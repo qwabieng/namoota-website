@@ -1,3 +1,5 @@
+import { notifyOwner } from '../../lib/whatsapp';
+
 const nodemailer = require('nodemailer');
 
 export default async function handler(req, res) {
@@ -60,6 +62,9 @@ export default async function handler(req, res) {
 
     console.log(mailOptions);
     await transporter.sendMail(mailOptions);
+    await notifyOwner(
+      `Namoota: ${isBuildRequest ? 'quote request' : 'contact form'}\n${name}\n${email}\n${cellphone || ''}\n\n${String(message || '').slice(0, 600)}`,
+    );
 
     res.status(200).json({
       message: 'Email sent successfully',
