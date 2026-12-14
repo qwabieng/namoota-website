@@ -1,6 +1,7 @@
 // AuthContext.js
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { useRouter } from 'next/router';
 import { auth, db, analytics } from '../firebase';
 
 const AuthContext = React.createContext();
@@ -10,6 +11,10 @@ export const useAuth = () => useContext(AuthContext);
 export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  // Public pages render without waiting for Firebase, so the server HTML that
+  // search engines and AI crawlers read is not empty.
+  const { pathname } = useRouter();
+  const isPublicPage = !pathname.startsWith('/app') && pathname !== '/login';
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -31,7 +36,7 @@ export const AuthProvider = ({ children }) => {
   console.log('saving value to context', value);
   return (
     <AuthContext.Provider value={value}>
-      {!loading && children}
+      {(!loading || isPublicPage) && children}
     </AuthContext.Provider>
   );
 };
